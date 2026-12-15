@@ -177,7 +177,7 @@ Windows, write it on one line without the `\`, and `${PWD}` for `$PWD`; use the 
 docker run -d --name epiql --init \
   -p 127.0.0.1:8780:8780 \
   --mount type=bind,source="$PWD",target=/epiql \
-  ghcr.io/uhasselt-dsi-data-systems-lab/epiql:0.2.0
+  ghcr.io/uhasselt-dsi-data-systems-lab/epiql:0.2.1
 ```
 
 Stop it with `docker stop epiql`, remove it with `docker rm epiql`, and start a new one with the

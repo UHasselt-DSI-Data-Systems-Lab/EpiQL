@@ -23,7 +23,7 @@ services:
     # The version of EpiQL to run, from GitHub's container registry. If it is not on this computer
     # yet, Docker downloads it, for this computer's kind of processor (amd64 or arm64, such as a
     # Mac with an Apple chip). A new version of EpiQL changes this line.
-    image: ${EPIQL_IMAGE:-ghcr.io/uhasselt-dsi-data-systems-lab/epiql:0.2.0}
+    image: ${EPIQL_IMAGE:-ghcr.io/uhasselt-dsi-data-systems-lab/epiql:0.2.1}
 
     # A small helper as the container's first process, that passes on Docker's stop signal and
     # cleans up after the processes EpiQL starts (one per run).
