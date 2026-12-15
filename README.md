@@ -1,10 +1,21 @@
-# EpiQL with Docker: user guide
+# EpiQL
+
+EpiQL is a declarative, Datalog-inspired language for simulating the spread of
+infectious diseases. A model declares relations (people, contact pools, disease states)
+and rules that derive new facts from existing ones, including random draws such as "this
+contact leads to an infection with probability *p*". The interpreter runs the rules over
+discrete timesteps on a population dataset. Underneath, it compiles every rule to a query
+plan and runs it on a query engine.
+
+> **About this repository.** EpiQL is shipped as a Docker image. The image contains EpiQL as pre-built binaries, with the example models, the tutorial and the example data. It does not contain the source code. The source code is subject to ongoing research, we aim to release it in the future.
+
+## Getting Started
 
 EpiQL comes as a Docker image: a package that holds the EpiQL programs and everything they
 need. Docker runs it the same way on Windows, Mac and Linux, and you do not need to install or
 build anything else.
 
-This repository holds `compose.yaml`, which tells Docker which version of EpiQL to start and
+This repository contains `compose.yaml`, which tells Docker which version of EpiQL to start and
 how, and this guide. The image itself is not in it: Docker downloads it from GitHub's container
 registry the first time you start EpiQL. Your clone of the repository is also where EpiQL keeps
 your work, and `git pull` updates EpiQL. Once EpiQL runs, you use it in your web browser, at
@@ -35,7 +46,8 @@ All the commands below are typed in this folder.
 docker compose up -d      # start EpiQL in the background
 ```
 
-The first time, Docker downloads the image first (about 500 MB), which takes a few minutes.
+The first time, Docker downloads the image first (about 130 MB, 440 MB once unpacked), which
+takes a few minutes.
 Then open http://localhost:8780 in your browser. EpiQL keeps running when you close the browser
 or the terminal, until you stop it:
 
@@ -57,7 +69,7 @@ EpiQL is only reachable from your own computer, not from others on your network.
 
 ## 4. Your files
 
-After the first start the folder holds:
+After the first start the folder contains:
 
 ```
 epiql/
@@ -69,10 +81,10 @@ epiql/
   data/           the datasets
 ```
 
-These are ordinary files: you can open, copy and back them up like any other. The raw output of
+The raw output of
 your experiments (CSV or Parquet files) is in `workspace/experiments/`, so you can analyse it
 with other software too. `workspace/` and `data/` are in the repository's `.gitignore`, so
-`git pull` never touches your work.
+`git pull` never modifies your work.
 
 ### Datasets
 
