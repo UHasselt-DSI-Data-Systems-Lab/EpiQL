@@ -1,0 +1,45 @@
+# Start EpiQL with Docker Compose. In the folder that holds this file:
+#
+#   docker compose up -d      start EpiQL in the background, then open http://localhost:8780
+#   docker compose down       stop it
+#   docker compose logs       see what it printed
+#
+# Your work is kept in the folder that holds this file, with workspace/ for your models and
+# experiments and data/ for the datasets.
+#
+# Three settings can be changed without editing this file, by setting them in your shell or in a
+# file named .env next to this one (one NAME=value per line):
+#   EPIQL_HOME    the folder for your work         (default: the folder of this file)
+#   EPIQL_PORT    the port on your computer        (default 8780)
+#   EPIQL_IMAGE   the image to run                 (default: the version this file names, from
+#                                                  GitHub's registry; epiql:dev for the one
+#                                                  docker/build.sh made)
+
+# The name Docker shows for this set of containers (otherwise the name of this file's folder).
+name: epiql
+
+services:
+  epiql:
+    # The version of EpiQL to run, from GitHub's container registry. If it is not on this computer
+    # yet, Docker downloads it, for this computer's kind of processor (amd64 or arm64, such as a
+    # Mac with an Apple chip). A new version of EpiQL changes this line.
+    image: ${EPIQL_IMAGE:-ghcr.io/uhasselt-dsi-data-systems-lab/epiql:0.2.0}
+
+    # A small helper as the container's first process, that passes on Docker's stop signal and
+    # cleans up after the processes EpiQL starts (one per run).
+    init: true
+
+    # Your computer's port EPIQL_PORT leads to the container's port 8780. "127.0.0.1:" makes it
+    # reachable only from your own computer, not from other computers on your network.
+    ports:
+      - "127.0.0.1:${EPIQL_PORT:-8780}:8780"
+
+    # Your folder appears in the container at /epiql: by default "." here, the folder that holds
+    # this file. If an EPIQL_HOME folder does not exist, Docker stops with an error rather than
+    # creating it (on Linux it would create it as root, and your files would then belong to root).
+    volumes:
+      - type: bind
+        source: ${EPIQL_HOME:-.}
+        target: /epiql
+        bind:
+          create_host_path: false
